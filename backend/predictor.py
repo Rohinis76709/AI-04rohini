@@ -32,7 +32,7 @@ def _disease_assets():
     # Imported here so the crop/fertilizer features don't pay for TensorFlow.
     from tensorflow.keras.models import load_model
 
-    model = load_model(MODELS_DIR / "crop_disease_best.h5", compile=False)
+    model = load_model(MODELS_DIR / "crop_disease_final.keras", compile=False)
     mapping = json.loads((MODELS_DIR / "disease_class_mapping.json").read_text())
     labels = [mapping[str(i)] for i in range(len(mapping))]
     if model.output_shape[-1] != len(labels):
