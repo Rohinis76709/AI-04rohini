@@ -2,6 +2,7 @@
 
 import io
 import json
+import os
 from functools import lru_cache
 from pathlib import Path
 
@@ -30,6 +31,8 @@ CROP_TYPES = [
 @lru_cache(maxsize=1)
 def _disease_assets():
     # Imported here so the crop/fertilizer features don't pay for TensorFlow.
+    # oneDNN makes this model about 60x slower on TensorFlow 2.22. Must be set before the import.
+    os.environ.setdefault("TF_ENABLE_ONEDNN_OPTS", "0")
     from tensorflow.keras.models import load_model
 
     model = load_model(MODELS_DIR / "crop_disease_final.keras", compile=False)
